@@ -48,6 +48,7 @@ if (-not $NoZip) {
     Copy-Item $exe $stage
     Copy-Item (Join-Path $Root 'README.md') $stage
     Copy-Item (Join-Path $Root 'CHANGELOG.md') $stage
+    if (Test-Path (Join-Path $Root 'LICENSE')) { Copy-Item (Join-Path $Root 'LICENSE') $stage }
     $zip = Join-Path $Root ("dist\SuperClipboard-" + $tag + ".zip")
     if (Test-Path $zip) { Remove-Item $zip -Force }
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
