@@ -1,6 +1,8 @@
 # 构建产物（由 build.ps1 生成，不纳入版本库；发布件走 release.ps1 / GitHub Release）
 /dist/
 /obj/
+/ext/*/dist/
+/ext/*/obj/
 
 # 编辑器 / 工具临时目录
 .cowork-temp/

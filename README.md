@@ -98,6 +98,23 @@ Windows 11 的 Win+V 由资源管理器注册，低层键盘钩子吞掉 V 也�
 - 面板按主显示器 DPI 缩放，多显示器不同缩放比例时尺寸按启动时 DPI 计算。
 - 剪贴板被其他程序长时间占用时写回会失败并弹托盘提示（重试约 0.3 秒）。
 
+## 可选扩展：跨设备同步（ext/cross-device）
+
+本体保持轻量单 exe；跨设备只是**可选模块**，不装不影响任何功能。
+
+[ext/cross-device](ext/cross-device/README.md) 是一个独立 exe（约 65 KB，`SuperClipboard.Sync.exe`）：
+
+- 同一 Wi-Fi / 局域网内 **手机 ⇄ 电脑** 临时互传文本，不经过任何云端
+- 电脑端窗口显示二维码，手机扫码用浏览器打开本地网页（**手机不用装 App**）
+- 手机发来的文本立刻写入电脑剪贴板；电脑复制的文本出现在手机网页列表（默认 5 分钟过期）
+- 内容只在内存、不落盘，关闭窗口即清空；随机配对 token，无 token 请求一律 401
+- 与本体完全解耦：不需要本体运行；本体在运行时，手机发来的文本照常进入本体历史
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ext\cross-device\build.ps1      # 编译
+powershell -NoProfile -ExecutionPolicy Bypass -File ext\cross-device\tests\smoke.ps1   # 24 项冒烟
+```
+
 ## 构建与测试
 
 ```powershell
@@ -142,6 +159,7 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests\smoke.ps1
 | `build.ps1` | 构建脚本（读 `VERSION` → 生成版本信息 → csc 编译到 `dist\`） |
 | `release.ps1` | 发版脚本（校验 → 构建 → 测试 → 打包 → git 标签） |
 | `app.ico` | 程序图标 |
+| `ext/cross-device/` | 可选扩展：跨设备同步（独立 exe、独立 `VERSION`、独立发版标签 `sync-vX.Y.Z`） |
 | `VERSION` | 版本号唯一来源 |
 | `CHANGELOG.md` | 更新日志 |
 | `dist/`、`obj/` | 构建产物（不入库） |
