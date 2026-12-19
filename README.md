@@ -1,5 +1,8 @@
 # 超级剪切板（SuperClipboard）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)](VERSION)
+
 替代 Windows 自带「剪贴板历史（Win+V）」的轻量工具：单个 exe（约 67 KB），只依赖系统自带的 .NET Framework 4.8，无需安装、无第三方运行库。
 
 当前版本：**v1.0.0**（见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）
@@ -154,3 +157,9 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests\smoke.ps1
 | `PopupForm.cs` | 面板窗口：自绘列表、搜索、键盘与鼠标交互、多选、右键菜单 |
 | `App.cs` | 托盘、隐藏消息窗口、捕获线程、复制流程、Win+V 可选接管、注册表开关 |
 | `Program.cs` | 入口、单实例、`--version` / `--dump` / `--post` 模式 |
+
+## 许可证
+
+[MIT](LICENSE) © 2026 SWSP-Git
+
+欢迎提 Issue / PR：fork 后新建分支，改完跑一遍 `tests\smoke.ps1`（41 项全绿），再提 Pull Request。
