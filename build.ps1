@@ -42,6 +42,15 @@ namespace SuperClip
 $exe = Join-Path $outDir ([string][char]0x8D85 + [char]0x7EA7 + [char]0x526A + [char]0x5207 + [char]0x677F + '.exe')
 $srcs = @(Get-ChildItem -Path $srcDir -Filter *.cs | ForEach-Object { $_.FullName }) + $verFile
 
+# csc writes the exe in place, so a running copy locks the output (CS0016): stop it first
+$procName = [System.IO.Path]::GetFileNameWithoutExtension($exe)
+$running = @(Get-Process -Name $procName -ErrorAction SilentlyContinue)
+if ($running.Count -gt 0) {
+    $running | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 500
+    Write-Host ("stopped " + $running.Count + " running instance(s) of " + $procName)
+}
+
 $argList = @(
     '/nologo',
     '/target:winexe',
