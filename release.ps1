@@ -58,6 +58,6 @@ if (-not $NoZip) {
 if (-not $NoTag) {
     git tag -a $tag -m ("SuperClipboard " + $tag)
     if ($LASTEXITCODE -ne 0) { throw "git tag failed" }
-    Write-Host ("tagged " + $tag + " -> push with: git push origin master --tags")
+    Write-Host ("tagged " + $tag + " -> push with: git push origin main --tags")
 }
 Write-Host ("== done " + $tag + " ==")

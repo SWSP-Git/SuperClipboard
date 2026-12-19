@@ -126,10 +126,10 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests\smoke.ps1
   # 只构建打包不跑测试 / 跳过打包 / 跳过打标签
   powershell -NoProfile -ExecutionPolicy Bypass -File release.ps1 -SkipTests -NoZip -NoTag
   # 4) 推送（含标签）
-  git push origin master --tags
+  git push origin main --tags
   ```
 
-- **分支/标签**：`master` 为开发主线，`v1.0.0` 这类带注释标签对应发布版本；`dist/` 与 `obj/` 不入库（见 `.gitignore`），发布件由 `release.ps1` 打包到 `dist\SuperClipboard-vX.Y.Z.zip` 或挂到 GitHub Release。
+- **分支/标签**：`main` 为开发主线，`v1.0.0` 这类带注释标签对应发布版本；`dist/` 与 `obj/` 不入库（见 `.gitignore`），发布件由 `release.ps1` 打包到 `dist\SuperClipboard-vX.Y.Z.zip` 或挂到 GitHub Release。
 - **提交信息**：建议 `feat:` / `fix:` / `docs:` / `chore:` 前缀。
 
 ## 仓库结构
