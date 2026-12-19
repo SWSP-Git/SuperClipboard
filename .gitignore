@@ -1,0 +1,12 @@
+# 构建产物（由 build.ps1 生成，不纳入版本库；发布件走 release.ps1 / GitHub Release）
+/dist/
+/obj/
+
+# 编辑器 / 工具临时目录
+.cowork-temp/
+.vs/
+*.user
+*.suo
+
+# 运行期数据（正常在 %LOCALAPPDATA%\SuperClipboard，这里只防误提交）
+*.log

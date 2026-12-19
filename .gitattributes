@@ -1,0 +1,12 @@
+# 统一换行符，避免跨平台提交时整文件 diff
+* text=auto
+
+# PowerShell 5.1 脚本依赖 UTF-8 BOM 与 CRLF，禁止 git 改写字节
+*.ps1 -text
+*.psm1 -text
+
+# 二进制
+*.ico binary
+*.exe binary
+*.png binary
+*.zip binary
