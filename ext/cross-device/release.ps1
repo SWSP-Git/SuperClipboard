@@ -53,7 +53,7 @@ if (-not $NoZip) {
     Copy-Item (Join-Path $Root 'CHANGELOG.md') $stage
     $license = Join-Path $Repo 'LICENSE'
     if (Test-Path $license) { Copy-Item $license $stage }
-    $zip = Join-Path $Root ("dist\SuperClipboard.Sync-" + $tag + ".zip")
+    $zip = Join-Path $Root ("dist\SuperClipboard.Sync-v" + $version + ".zip")
     if (Test-Path $zip) { Remove-Item $zip -Force }
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
     Write-Host ("zip: " + $zip + "  " + [math]::Round((Get-Item $zip).Length / 1KB, 1) + " KB")
