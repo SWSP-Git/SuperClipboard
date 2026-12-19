@@ -30,7 +30,7 @@ if (-not $NoTag) {
 & (Join-Path $Root 'build.ps1')
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 $exe = (Get-ChildItem (Join-Path $Root 'dist') -Filter *.exe | Select-Object -First 1).FullName
-$verOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $exe --version
+$verOut = (& $exe --version | Out-String).Trim()
 if (-not ($verOut -match [regex]::Escape($version))) { throw "exe reports '$verOut', expected $version" }
 Write-Host ("exe: " + $verOut)
 
