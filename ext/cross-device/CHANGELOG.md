@@ -15,3 +15,4 @@
 - DPI 感知窗口（PerMonitorV2）
 - CLI：`--version`、`--port`、`--ttl`、`--token`、`--host`、`--headless`、`--qr`、`--qr-png`
 - 测试：`tests/smoke.ps1` 24 项端到端；`tests/qr/*.txt` 5 份回归向量（经 zxing-cpp 独立解码验证）
+- 许可证：GNU General Public License v3.0（GPL-3.0，见仓库根目录 [LICENSE](../../LICENSE)）

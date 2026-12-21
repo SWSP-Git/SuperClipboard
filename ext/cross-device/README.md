@@ -93,3 +93,7 @@ git push origin main --tags
 - 二维码编码器只覆盖 v1–v10（最多约 213 字节，足够装下配对链接）
 - 一个电脑只跑一个会话（单实例互斥），多手机共享同一页面即可
 - 手机网页每 1.5 秒轮询一次 `/api/items`（没有用 SSE/WebSocket，够用且简单）
+
+## 许可证
+
+[GNU General Public License v3.0](../../LICENSE) © 2026 SWSP-Git（与超级剪切板本体一致）

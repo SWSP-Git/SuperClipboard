@@ -1,11 +1,11 @@
 # 超级剪切板（SuperClipboard）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-brightgreen.svg)](VERSION)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.1.0-brightgreen.svg)](VERSION)
 
 替代 Windows 自带「剪贴板历史（Win+V）」的轻量工具：单个 exe（约 67 KB），只依赖系统自带的 .NET Framework 4.8，无需安装、无第三方运行库。
 
-当前版本：**v1.0.0**（见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）
+当前版本：**v1.1.0**（见 [VERSION](VERSION) / [CHANGELOG.md](CHANGELOG.md)）
 
 - 程序：[dist/超级剪切板.exe](dist/超级剪切板.exe)
 - 数据目录：`%LOCALAPPDATA%\SuperClipboard\`（固定位置，关机/重启不丢）
@@ -178,6 +178,8 @@ powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests\smoke.ps1
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 SWSP-Git
+[GNU General Public License v3.0](LICENSE) © 2026 SWSP-Git
 
-欢迎提 Issue / PR：fork 后新建分支，改完跑一遍 `tests\smoke.ps1`（41 项全绿），再提 Pull Request。
+本项目和 `ext/cross-device/` 扩展模块均以 **GPL-3.0** 授权：可自由使用、修改、再分发，再分发（含修改版）须同样以 GPLv3 开源并附上许可证与源码；软件按「现状」提供，不附带任何担保。
+
+欢迎提 Issue / PR：fork 后新建分支，改完跑一遍 `tests\smoke.ps1`（41 项全绿），再提 Pull Request；提交的贡献默认按 GPL-3.0 授权。

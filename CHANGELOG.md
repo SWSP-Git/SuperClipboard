@@ -7,10 +7,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源是仓库根目录的 `VERSION` 文件，`build.ps1` 会把它写入程序集版本与托盘「关于」。
 
-## [Unreleased]
+## [1.1.0] - 2026-12-21
 
 ### 新增
 - 可选扩展 `ext/cross-device/`：跨设备同步（SuperClipboard Sync v0.1.0，独立 exe、独立版本号与 `sync-vX.Y.Z` 标签）。同一局域网内手机 ⇄ 电脑临时互传文本，手机扫码打开本地网页免装 App；内容只存内存、默认 5 分钟过期；随机配对 token；详见 [ext/cross-device/README.md](ext/cross-device/README.md)。
+
+### 变更
+- 许可证由 MIT 改为 **GNU General Public License v3.0**（GPL-3.0），本体与 `ext/cross-device/` 扩展统一适用，完整条款见 [LICENSE](LICENSE)。
 
 ## [1.0.0] - 2026-12-19
 
