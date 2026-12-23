@@ -142,6 +142,10 @@ namespace SuperClip
             Log.Write("启动 超级剪切板 v" + BuildInfo.Version);
 
             Cfg = Config.Load(root);
+            // Re-assert the Run entry on every launch: the value may be missing (cleaned up,
+            // moved exe) while startup=1 is still what the user asked for.
+            EnsureStartupEntry(Cfg.Startup);
+            Log.Write("exe=" + Application.ExecutablePath + " startup=" + (Cfg.Startup ? "1" : "0") + " runEntry=" + (IsStartupRegistered() ? "ok" : "missing"));
             Store = new Storage(root, Cfg);
             Store.Load();
 
@@ -632,6 +636,12 @@ namespace SuperClip
 
         // ---------- registry helpers ----------
 
+        private static string StartupValue()
+        {
+            return "\"" + Application.ExecutablePath + "\"";
+        }
+
+        // True when the Run entry exists AND points at this exe (a stale path counts as missing).
         private bool IsStartupRegistered()
         {
             try
@@ -640,10 +650,39 @@ namespace SuperClip
                 {
                     if (k == null) return false;
                     object v = k.GetValue(RunName);
-                    return v != null && v.ToString().Length > 0;
+                    if (v == null) return false;
+                    string s = v.ToString().Trim().Trim('"');
+                    return string.Equals(s, Application.ExecutablePath, StringComparison.OrdinalIgnoreCase);
                 }
             }
             catch { return false; }
+        }
+
+        // Startup flag is the source of truth: make the registry match it on every launch,
+        // so auto-start recovers by itself if the entry was cleaned or the exe moved.
+        private void EnsureStartupEntry(bool on)
+        {
+            try
+            {
+                if (on)
+                {
+                    if (IsStartupRegistered()) return;
+                    using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
+                    {
+                        if (k == null) return;
+                        k.SetValue(RunName, StartupValue());
+                    }
+                    Log.Write("startup entry rewritten: " + StartupValue());
+                }
+                else
+                {
+                    using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey, true))
+                    {
+                        if (k != null && k.GetValue(RunName) != null) k.DeleteValue(RunName, false);
+                    }
+                }
+            }
+            catch (Exception ex) { Log.Write("EnsureStartupEntry: " + ex); }
         }
 
         private void SetStartup(bool on)
@@ -653,7 +692,7 @@ namespace SuperClip
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
                 {
                     if (k == null) return;
-                    if (on) k.SetValue(RunName, "\"" + Application.ExecutablePath + "\"");
+                    if (on) k.SetValue(RunName, StartupValue());
                     else k.DeleteValue(RunName, false);
                 }
                 Cfg.Startup = on;
